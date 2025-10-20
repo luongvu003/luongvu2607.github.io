@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành Trình Tình Yêu Của Chúng Ta</title>
+    <!-- Tích hợp Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tích hợp Font Awesome cho các biểu tượng -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Tích hợp Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS tùy chỉnh cho font chữ và hiệu ứng */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-dancing {
+            font-family: 'Dancing Script', cursive;
+        }
+        .heart {
+            position: fixed;
+            font-size: 1.5rem;
+            color: #ff4757;
+            animation: fall 10s linear infinite;
+            z-index: 0;
+            opacity: 0;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+        /* Hiệu ứng gradient nền chuyển động */
+        .animated-gradient-bg {
+            background: linear-gradient(135deg, #fce3ec, #f5a6b8, #e895c1, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* Hiệu ứng xuất hiện khi cuộn */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* CSS cho lightbox */
+        #lightbox {
+            background-color: rgba(0, 0, 0, 0.9);
+            transition: opacity 0.3s ease-in-out;
+        }
+        #lightbox img {
+            max-width: 90vw;
+            max-height: 80vh;
+            transform: scale(0.8);
+            transition: transform 0.3s ease-in-out;
+        }
+        #lightbox.active img {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="animated-gradient-bg text-gray-800 relative">
+
+    <!-- Container cho hiệu ứng trái tim rơi -->
+    <div id="hearts-container" class="absolute top-0 left-0 w-full h-full pointer-events-none z-0"></div>
+
+    <div class="container mx-auto p-4 md:p-8 relative z-10">
+        <!-- Phần tiêu đề chính -->
+        <header class="text-center my-12 min-h-screen flex flex-col justify-center reveal">
+            <h1 class="font-dancing text-6xl md:text-8xl text-white font-bold" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.3);">Một Năm Diệu Kỳ</h1>
+            <p class="text-white text-xl mt-4">Gửi tặng em, mảnh ghép hoàn hảo của đời anh!</p>
+            <div class="mt-8 text-3xl text-white">
+                <span class="font-dancing font-bold">Lương Vũ</span>
+                <i class="fas fa-heart mx-4 text-red-500 animate-pulse"></i>
+                <span class="font-dancing font-bold">Hương Trà</span>
+            </div>
+            <div class="mt-12 text-white">
+                <i class="fa-solid fa-arrow-down animate-bounce text-3xl"></i>
+            </div>
+        </header>
+        
+        <!-- Đồng hồ đếm tình yêu -->
+        <section class="my-16 reveal">
+             <h2 class="font-dancing text-5xl text-center text-white mb-8">Chúng Ta Đã Bên Nhau</h2>
+             <div id="love-countdown" class="flex justify-center items-center text-center text-white space-x-4 md:space-x-8">
+                 <!-- Các ô ngày, giờ, phút, giây sẽ được JS chèn vào đây -->
+             </div>
+        </section>
+
+        <!-- Trình phát nhạc -->
+        <section class="my-16 flex flex-col items-center reveal">
+            <h2 class="font-dancing text-5xl text-center text-white mb-8">Giai Điệu Tình Yêu</h2>
+            <div class="bg-white/50 backdrop-blur-sm p-4 rounded-full shadow-lg">
+                <audio id="background-music" loop>
+                    <source src="https://vnso-zn-15-tf-mp3-s1-zmp3.zmdcdn.me/458032644cdef10d8a2a/7560249713605581958?authen=exp=1729451100~acl=/458032644cdef10d8a2a/*~hmac=7585090f777f98f6d62da3f88f17a942" type="audio/mpeg">
+                </audio>
+                <button id="play-pause-btn" class="text-pink-600 hover:text-pink-800 text-4xl">
+                    <i id="play-icon" class="fas fa-play-circle"></i>
+                    <i id="pause-icon" class="fas fa-pause-circle hidden"></i>
+                </button>
+            </div>
+        </section>
+        
+        <!-- Lá thư tình yêu -->
+        <section class="my-16 reveal">
+            <div id="letter-container" class="max-w-3xl mx-auto cursor-pointer">
+                <div id="sealed-letter" class="text-center p-8 bg-white/70 backdrop-blur-md rounded-2xl shadow-xl hover:shadow-2xl transition-shadow duration-300">
+                    <i class="fa-solid fa-envelope-open-text text-6xl text-pink-600"></i>
+                    <h2 class="font-dancing text-4xl text-center text-pink-700 mt-4">Một Lá Thư Đặc Biệt</h2>
+                    <p class="mt-2 text-gray-600">(Nhấn vào đây để mở)</p>
+                </div>
+                <div id="opened-letter" class="hidden bg-white/70 backdrop-blur-md p-8 rounded-2xl shadow-xl">
+                    <h2 class="font-dancing text-4xl text-center text-pink-700 mb-6">Gửi em, người thương!</h2>
+                    <p class="text-lg leading-relaxed text-justify">
+                        Em yêu, vậy là chúng ta đã cùng nhau đi hết một năm rồi đấy. Thời gian trôi nhanh quá phải không em? Nhìn lại chặng đường đã qua, anh thấy mình thật may mắn và hạnh phúc vì đã có em bên cạnh. Mỗi khoảnh khắc, từ lần đầu gặp gỡ bỡ ngỡ đến những chuyến đi chơi xa, những buổi tối hẹn hò giản dị, tất cả đều trở thành những kỷ niệm vô giá trong trái tim anh.
+                        <br><br>
+                        Cảm ơn em đã đến, mang theo ánh nắng và tiếng cười, sưởi ấm cuộc sống của anh. Cảm ơn em đã luôn tin tưởng, thấu hiểu và là nguồn động lực lớn lao để anh cố gắng mỗi ngày. Hành trình phía trước còn dài, và anh mong rằng chúng ta sẽ tiếp tục nắm chặt tay nhau, cùng viết nên một câu chuyện tình yêu thật đẹp. Yêu em rất nhiều!
+                    </p>
+                    <p class="text-right mt-8 font-dancing text-2xl text-pink-800">- Chàng trai của em -</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lời kết -->
+        <footer class="text-center my-16 reveal">
+            <h2 class="font-dancing text-4xl text-white">Mãi yêu em!</h2>
+            <p class="text-white mt-2">Hành trình của chúng ta chỉ mới bắt đầu thôi...</p>
+        </footer>
+    </div>
+    
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-50 flex items-center justify-center hidden opacity-0">
+        <span id="close-lightbox" class="absolute top-8 right-8 text-white text-4xl cursor-pointer">&times;</span>
+        <img id="lightbox-img" src="" alt="Ảnh phóng to">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- ĐỒNG HỒ ĐẾM TÌNH YÊU ---
+            // !!! QUAN TRỌNG: Thay đổi ngày bắt đầu yêu của bạn ở đây (NĂM, THÁNG-1, NGÀY)
+            const loveStartDate = new Date(2024, 9, 23); // Ngày bắt đầu: 23/10/2024 (tháng 10 là 9 vì tháng trong JS bắt đầu từ 0)
+
+            function updateCountdown() {
+                const now = new Date();
+                const diff = now - loveStartDate;
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                const countdownContainer = document.getElementById('love-countdown');
+                countdownContainer.innerHTML = `
+                    <div class="bg-white/20 p-4 rounded-xl min-w-[80px]"><div class="text-4xl font-bold">${days}</div><div>Ngày</div></div>
+                    <div class="bg-white/20 p-4 rounded-xl min-w-[80px]"><div class="text-4xl font-bold">${hours}</div><div>Giờ</div></div>
+                    <div class="bg-white/20 p-4 rounded-xl min-w-[80px]"><div class="text-4xl font-bold">${minutes}</div><div>Phút</div></div>
+                    <div class="bg-white/20 p-4 rounded-xl min-w-[80px]"><div class="text-4xl font-bold">${seconds}</div><div>Giây</div></div>
+                `;
+            }
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+
+            // --- ĐIỀU KHIỂN NHẠC NỀN ---
+            const music = document.getElementById('background-music');
+            const playPauseBtn = document.getElementById('play-pause-btn');
+            const playIcon = document.getElementById('play-icon');
+            const pauseIcon = document.getElementById('pause-icon');
+
+            let musicPlayed = false;
+            function tryPlayMusic() {
+                if (musicPlayed) return;
+                music.play().then(() => {
+                    playIcon.classList.add('hidden');
+                    pauseIcon.classList.remove('hidden');
+                    musicPlayed = true;
+                }).catch(error => {
+                    console.log("Autoplay was prevented.");
+                });
+            }
+            
+            // Cố gắng phát nhạc khi người dùng tương tác lần đầu
+            document.body.addEventListener('click', tryPlayMusic, { once: true });
+            document.body.addEventListener('scroll', tryPlayMusic, { once: true });
+
+            playPauseBtn.addEventListener('click', () => {
+                if (music.paused) {
+                    music.play();
+                    playIcon.classList.add('hidden');
+                    pauseIcon.classList.remove('hidden');
+                } else {
+                    music.pause();
+                    playIcon.classList.remove('hidden');
+                    pauseIcon.classList.add('hidden');
+                }
+            });
+
+            // --- HIỆU ỨNG TRÁI TIM RƠI ---
+            const heartsContainer = document.getElementById('hearts-container');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+                heartsContainer.appendChild(heart);
+                setTimeout(() => heart.remove(), 10000);
+            }, 300);
+
+            // --- HIỆU ỨNG SCROLL ---
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            revealElements.forEach(el => observer.observe(el));
+
+            // --- LÁ THƯ TÌNH YÊU ---
+            const letterContainer = document.getElementById('letter-container');
+            const sealedLetter = document.getElementById('sealed-letter');
+            const openedLetter = document.getElementById('opened-letter');
+            letterContainer.addEventListener('click', () => {
+                sealedLetter.classList.add('hidden');
+                openedLetter.classList.remove('hidden');
+            });
+
+        });
+    </script>
+</body>
+</html>
+
